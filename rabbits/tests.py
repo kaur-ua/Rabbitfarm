@@ -1142,4 +1142,4 @@ class RabbitFormParentTests(TestCase):
                 is_manual=True,
             ).count(),
             2,
-        )  
+        )

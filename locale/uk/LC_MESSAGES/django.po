@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 11:21+0000\n"
+"POT-Creation-Date: 2026-11-29 17:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,7 +71,8 @@ msgstr "Місцезнаходження"
 msgid "Phone"
 msgstr "Телефон"
 
-#: farms/forms.py:16 rabbits/templates/rabbits/create_group.html:39
+#: farms/forms.py:16 partners/models.py:13
+#: rabbits/templates/rabbits/create_group.html:39
 #: rabbits/templates/rabbits/edit_group.html:34
 #: rabbits/templates/rabbits/group_list.html:21
 #: templates/farms/farm_page.html:22
@@ -101,6 +102,51 @@ msgstr "Електронна пошта"
 #: farms/templates/farms/feedback.html:25
 msgid "Facebook"
 msgstr "Facebook"
+
+#: partners/models.py:8
+msgid "Partner Name"
+msgstr "Назва партнера"
+
+#: partners/models.py:17
+msgid "Website URL"
+msgstr "Вебадреса сайту"
+
+#: partners/models.py:24
+msgid "Partner Logo"
+msgstr ""
+
+#: partners/models.py:29 rabbits/models.py:94
+msgid "Active"
+msgstr "Активний"
+
+#: partners/models.py:34
+msgid "Sort Order"
+msgstr ""
+
+#: partners/models.py:43
+msgid "Partner"
+msgstr ""
+
+#: partners/models.py:44
+msgid "Partners"
+msgstr ""
+
+#: partners/templates/partners/partner_list.html:10 templates/start.html:330
+msgid "Friendly Platforms"
+msgstr "Партнерські платформи"
+
+#: partners/templates/partners/partner_list.html:14
+msgid ""
+"Discover platforms and services that support the rabbit farming community."
+msgstr "Відкривайте для себе платформи та сервіси, які підтримують спільноту кролівників."
+
+#: partners/templates/partners/partner_list.html:54
+msgid "Visit Website"
+msgstr "Відвідати вебсайт"
+
+#: partners/templates/partners/partner_list.html:71
+msgid "Partner platforms will appear here soon."
+msgstr "Незабаром тут з'являться партнерські платформи."
 
 #: rabbits/forms.py:11 rabbits/models.py:131
 msgid "Medium class"
@@ -214,10 +260,6 @@ msgstr "Самка"
 #: venv/lib/python3.13/site-packages/django/forms/widgets.py:869
 msgid "Unknown"
 msgstr "Невідомо"
-
-#: rabbits/models.py:94
-msgid "Active"
-msgstr "Активний"
 
 #: rabbits/models.py:95
 msgid "Sold"
@@ -863,7 +905,7 @@ msgstr "На сьогодні завдань немає"
 #: templates/registration/login.html:9 templates/registration/login.html:19
 #: templates/registration/login.html:31 templates/registration/signup.html:51
 #: templates/start.html:55 templates/start.html:94 templates/start.html:315
-#: templates/start.html:330
+#: templates/start.html:334
 msgid "Login"
 msgstr "Увійти"
 
@@ -882,7 +924,7 @@ msgid "Signup"
 msgstr "Зареєструватися"
 
 #: templates/registration/signup.html:19 templates/registration/signup.html:44
-#: templates/start.html:331
+#: templates/start.html:335
 msgid "Create Account"
 msgstr "Створити акаунт"
 

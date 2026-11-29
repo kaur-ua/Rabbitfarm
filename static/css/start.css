@@ -383,6 +383,22 @@ body {
 .footer-links a:hover {
     color: #16a34a;
 }
+.footer-partners-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #16a34a;
+    color: #ffffff;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.footer-partners-btn:hover {
+    background: #15803d;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
 
 /* ===================================
    MOBILE

@@ -326,7 +326,11 @@
     <div class="container footer-content">
         <p>{% translate "© 2026 RabbitFarm. All rights reserved." %}</p>
 
-        <div class="footer-links">
+        <a href="/partners/" class="footer-partners-btn">
+           {% translate "Friendly Platforms" %}
+       </a>
+
+       <div class="footer-links">
             <a href="{% url 'login' %}">{% translate "Login" %}</a>
             <a href="{% url 'signup' %}">{% translate "Create Account" %}</a>
         </div>

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-success">
+            {% trans "Friendly Platforms" %}
+        </h1>
+
+        <p class="text-muted mt-3">
+            {% trans "Discover platforms and services that support the rabbit farming community." %}
+        </p>
+    </div>
+
+    {% if partners %}
+
+        <div class="row g-4">
+
+            {% for partner in partners %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card h-100 shadow-sm border-0">
+
+                        {% if partner.logo %}
+                            <div class="text-center p-4">
+                                <img src="{{ partner.logo.url }}"
+                                     alt="{{ partner.name }}"
+                                     class="img-fluid"
+                                     style="max-height: 140px; object-fit: contain;">
+                            </div>
+                        {% endif %}
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title fw-bold">
+                                {{ partner.name }}
+                            </h5>
+
+                            {% if partner.description %}
+                                <p class="card-text text-muted">
+                                    {{ partner.description }}
+                                </p>
+                            {% endif %}
+
+                            <div class="mt-auto pt-3 text-end">
+                                <a href="{{ partner.website_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn btn-success">
+                                    {% trans "Visit Website" %}
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="text-center py-5">
+            <p class="text-muted">
+                {% trans "Partner platforms will appear here soon." %}
+            </p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

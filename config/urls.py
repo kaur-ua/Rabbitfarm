@@ -37,6 +37,7 @@ urlpatterns = [
     path('farms/', include('farms.urls')),
     path("rabbits/", include("rabbits.urls")),
     path('events/', include('events.urls')),
+    path("partners/", include("partners.urls")),
        
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
