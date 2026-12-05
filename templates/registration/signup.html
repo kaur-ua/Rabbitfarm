@@ -25,15 +25,15 @@
         <form method="post" class="auth-form">
             {% csrf_token %}
 
-            {% if form.errors %}
+            {% if form.non_field_errors %}
             <div style="
-            color: red;
-            border: 1px solid red;
-            padding: 10px;
-            margin-bottom: 10px;
+                color: red;
+                border: 1px solid red;
+                padding: 10px;
+                margin-bottom: 10px;
             ">
                 <strong>{% translate "Please fix the errors below:" %}</strong>
-                {{ form.errors }}
+                {{ form.non_field_errors }}
             </div>
             {% endif %}
 

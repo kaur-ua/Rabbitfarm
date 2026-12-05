@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="farm-form-page">
+    <div class="farm-form-card">
+        <h1>{% translate "Feedback" %}</h1>
+
+        <p class="farm-subtitle">
+            {% translate "Your voice helps RabbitFarm grow" %}
+        </p>
+
+        <div class="feedback-sections">
+
+           <a href="{% url 'reviews' %}" class="feedback-card">
+              <h2>{% translate "Reviews" %}</h2>
+              <p>{% translate "Share your opinion about RabbitFarm" %}</p>
+           </a>
+            
+            <section class="feedback-card">
+                <h2>{% translate "Ideas and suggestions" %}</h2>
+                <p>{% translate "Suggest improvements and vote for ideas" %}</p>
+            </section>
+
+            <section class="feedback-card">
+                <h2>{% translate "Report a problem" %}</h2>
+                <p>{% translate "Tell us about a problem or technical issue" %}</p>
+            </section>
+
+            <section class="feedback-card">
+                <h2>{% translate "Community experience" %}</h2>
+                <p>{% translate "Share experience, advice and questions with other rabbit farmers" %}</p>
+            </section>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

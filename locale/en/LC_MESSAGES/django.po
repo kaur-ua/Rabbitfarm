@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 11:21+0000\n"
+"POT-Creation-Date: 2026-12-03 09:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,15 +18,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: accounts/forms.py:9
+#: accounts/forms.py:9 farms/templates/farms/feedback.html:20
+msgid "Email"
+msgstr ""
+
+#: accounts/forms.py:18
 msgid "Username"
 msgstr ""
 
-#: accounts/forms.py:10
+#: accounts/forms.py:19
 msgid "Password"
 msgstr ""
 
-#: accounts/forms.py:11
+#: accounts/forms.py:20
 msgid "Confirm Password"
 msgstr ""
 
@@ -68,7 +72,8 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
-#: farms/forms.py:16 rabbits/templates/rabbits/create_group.html:39
+#: farms/forms.py:16 feedback/models.py:51 feedback/models.py:84
+#: partners/models.py:13 rabbits/templates/rabbits/create_group.html:39
 #: rabbits/templates/rabbits/edit_group.html:34
 #: rabbits/templates/rabbits/group_list.html:21
 #: templates/farms/farm_page.html:22
@@ -91,12 +96,146 @@ msgstr ""
 msgid "We would love to hear from rabbit farmers around the world 🐰"
 msgstr ""
 
-#: farms/templates/farms/feedback.html:20
-msgid "Email"
-msgstr ""
-
 #: farms/templates/farms/feedback.html:25
 msgid "Facebook"
+msgstr ""
+
+#: feedback/models.py:7
+msgid "Pending"
+msgstr ""
+
+#: feedback/models.py:8
+msgid "Approved"
+msgstr ""
+
+#: feedback/models.py:9
+msgid "Rejected"
+msgstr ""
+
+#: feedback/models.py:10
+msgid "Hidden"
+msgstr ""
+
+#: feedback/models.py:18
+msgid "Author"
+msgstr ""
+
+#: feedback/models.py:22
+msgid "Rating"
+msgstr ""
+
+#: feedback/models.py:24
+msgid "Review"
+msgstr ""
+
+#: feedback/models.py:38 feedback/models.py:71
+msgid "New"
+msgstr ""
+
+#: feedback/models.py:39 feedback/models.py:72
+msgid "Under review"
+msgstr ""
+
+#: feedback/models.py:40
+msgid "Planned"
+msgstr ""
+
+#: feedback/models.py:41 feedback/models.py:73
+msgid "In progress"
+msgstr ""
+
+#: feedback/models.py:42
+msgid "Completed"
+msgstr ""
+
+#: feedback/models.py:43
+msgid "Declined"
+msgstr ""
+
+#: feedback/models.py:50 feedback/models.py:83 feedback/models.py:113
+msgid "Title"
+msgstr ""
+
+#: feedback/models.py:74
+msgid "Information required"
+msgstr ""
+
+#: feedback/models.py:75
+msgid "Resolved"
+msgstr ""
+
+#: feedback/models.py:76
+msgid "Closed"
+msgstr ""
+
+#: feedback/models.py:99
+msgid "Question"
+msgstr ""
+
+#: feedback/models.py:100
+msgid "Advice"
+msgstr ""
+
+#: feedback/models.py:101
+msgid "Experience"
+msgstr ""
+
+#: feedback/models.py:114
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2446
+msgid "Text"
+msgstr ""
+
+#: feedback/models.py:147
+msgid "Comment"
+msgstr ""
+
+#: feedback/models.py:201
+msgid "Reply"
+msgstr ""
+
+#: partners/models.py:8
+msgid "Partner Name"
+msgstr ""
+
+#: partners/models.py:17
+msgid "Website URL"
+msgstr ""
+
+#: partners/models.py:24
+msgid "Partner Logo"
+msgstr ""
+
+#: partners/models.py:29 rabbits/models.py:94
+msgid "Active"
+msgstr ""
+
+#: partners/models.py:34
+msgid "Sort Order"
+msgstr ""
+
+#: partners/models.py:43
+msgid "Partner"
+msgstr ""
+
+#: partners/models.py:44
+msgid "Partners"
+msgstr ""
+
+#: partners/templates/partners/partner_list.html:10 templates/start.html:330
+msgid "Friendly Platforms"
+msgstr ""
+
+#: partners/templates/partners/partner_list.html:14
+msgid ""
+"Discover platforms and services that support the rabbit farming community."
+msgstr ""
+
+#: partners/templates/partners/partner_list.html:54
+msgid "Visit Website"
+msgstr ""
+
+#: partners/templates/partners/partner_list.html:71
+msgid "Partner platforms will appear here soon."
 msgstr ""
 
 #: rabbits/forms.py:11 rabbits/models.py:131
@@ -208,10 +347,6 @@ msgstr ""
 #: rabbits/templates/rabbits/rabbit_detail.html:59
 #: venv/lib/python3.13/site-packages/django/forms/widgets.py:869
 msgid "Unknown"
-msgstr ""
-
-#: rabbits/models.py:94
-msgid "Active"
 msgstr ""
 
 #: rabbits/models.py:95
@@ -829,9 +964,10 @@ msgid "No tasks for today"
 msgstr ""
 
 #: templates/registration/login.html:9 templates/registration/login.html:19
-#: templates/registration/login.html:31 templates/registration/signup.html:51
-#: templates/start.html:55 templates/start.html:94 templates/start.html:315
-#: templates/start.html:330
+#: templates/registration/login.html:31
+#: templates/registration/password_reset_complete.html:26
+#: templates/registration/signup.html:51 templates/start.html:55
+#: templates/start.html:94 templates/start.html:315 templates/start.html:334
 msgid "Login"
 msgstr ""
 
@@ -839,8 +975,85 @@ msgstr ""
 msgid "Sign in to your farm account"
 msgstr ""
 
-#: templates/registration/login.html:37
-msgid "Password recovery will be available later"
+#: templates/registration/login.html:38
+msgid "Forgot your password?"
+msgstr ""
+
+#: templates/registration/password_reset_complete.html:9
+msgid "Password Changed"
+msgstr ""
+
+#: templates/registration/password_reset_complete.html:19
+msgid "Password Changed Successfully"
+msgstr ""
+
+#: templates/registration/password_reset_complete.html:22
+msgid ""
+"Your password has been changed. You can now log in with your new password."
+msgstr ""
+
+#: templates/registration/password_reset_confirm.html:9
+#: templates/registration/password_reset_confirm.html:21
+msgid "Set New Password"
+msgstr ""
+
+#: templates/registration/password_reset_confirm.html:24
+msgid "Please enter your new password twice."
+msgstr ""
+
+#: templates/registration/password_reset_confirm.html:32
+msgid "Change Password"
+msgstr ""
+
+#: templates/registration/password_reset_confirm.html:38
+msgid "Invalid Reset Link"
+msgstr ""
+
+#: templates/registration/password_reset_confirm.html:41
+msgid "This password reset link is invalid or has expired."
+msgstr ""
+
+#: templates/registration/password_reset_confirm.html:45
+msgid "Request a New Reset Link"
+msgstr ""
+
+#: templates/registration/password_reset_done.html:9
+msgid "Email Sent"
+msgstr ""
+
+#: templates/registration/password_reset_done.html:19
+msgid "Check Your Email"
+msgstr ""
+
+#: templates/registration/password_reset_done.html:22
+msgid ""
+"If an account with the provided email exists, you will receive a password "
+"reset link shortly."
+msgstr ""
+
+#: templates/registration/password_reset_done.html:26
+msgid "Please check your inbox and spam folder."
+msgstr ""
+
+#: templates/registration/password_reset_done.html:30
+#: templates/registration/password_reset_form.html:37
+msgid "Back to Login"
+msgstr ""
+
+#: templates/registration/password_reset_form.html:9
+msgid "Password Reset"
+msgstr ""
+
+#: templates/registration/password_reset_form.html:19
+msgid "Reset Password"
+msgstr ""
+
+#: templates/registration/password_reset_form.html:22
+msgid "Enter your email address to reset your password."
+msgstr ""
+
+#: templates/registration/password_reset_form.html:31
+msgid "Send Reset Link"
 msgstr ""
 
 #: templates/registration/signup.html:9
@@ -848,7 +1061,7 @@ msgid "Signup"
 msgstr ""
 
 #: templates/registration/signup.html:19 templates/registration/signup.html:44
-#: templates/start.html:331
+#: templates/start.html:335
 msgid "Create Account"
 msgstr ""
 
@@ -1433,10 +1646,6 @@ msgstr ""
 #: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2410
 #, python-format
 msgid "Slug (up to %(max_length)s)"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2446
-msgid "Text"
 msgstr ""
 
 #: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2526

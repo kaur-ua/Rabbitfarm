@@ -1,0 +1,90 @@
+/* Feedback — main layout */
+
+.feedback-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.feedback-card {
+    padding: 25px;
+    background: #f8faf8;
+    border: 1px solid #e5ece5;
+    border-radius: 16px;
+    transition: 0.2s ease;
+}
+
+.feedback-card:hover {
+    border-color: #2e7d32;
+    box-shadow: 0 6px 18px rgba(46, 125, 50, 0.10);
+    transform: translateY(-2px);
+}
+
+.feedback-card h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: #2e7d32;
+}
+
+.feedback-card p {
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .feedback-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-card {
+        padding: 20px;
+    }
+}
+
+a.feedback-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+/* Review rating stars */
+
+.rating-field {
+    margin-bottom: 20px;
+}
+
+
+.rating-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.rating-star {
+    flex: 0 0 auto;
+    text-align: center;
+    border: none;
+    background: none;
+    padding: 0;
+    font-size: 40px;
+    line-height: 1;
+    color: #c5c5c5;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.rating-star:hover {
+    transform: scale(1.15);
+}
+
+.rating-star.active {
+    color: #f5b301;
+}

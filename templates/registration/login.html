@@ -33,8 +33,10 @@
 
         </form>
 
-        <p style="margin-top: 15px; color: gray; font-size: 14px;">
-            {% translate "Password recovery will be available later" %}
+        <p style="margin-top: 15px; font-size: 14px;">
+            <a href="{% url 'password_reset' %}">
+                {% translate "Forgot your password?" %}
+            </a>
         </p>
 
     </div>

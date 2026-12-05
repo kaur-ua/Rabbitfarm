@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block content %}
+<div class="farm-form-page">
+    <div class="farm-form-card">
+        <h1>{% translate "Reviews" %}</h1>
+
+        <p class="farm-subtitle">
+            {% translate "Share your opinion about RabbitFarm" %}
+        </p>
+
+        <form method="post" class="farm-form">
+            {% csrf_token %}
+
+            <div class="rating-field">
+    <label>{% translate "Rating" %}</label>
+    {{ form.rating }}
+    {{ form.rating.errors }}
+
+    <div class="rating-stars">
+        {% for value in "12345" %}
+            <button type="button"
+                    class="rating-star"
+                    data-value="{{ value }}">
+                ☆
+            </button>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="review-text-field">
+    {{ form.text.label_tag }}
+    {{ form.text }}
+    {{ form.text.errors }}
+</div>
+
+            <button type="submit" class="farm-btn">
+                {% translate "Submit review" %}
+            </button>
+        </form>
+
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="{% url 'feedback' %}">
+                {% translate "Back to Feedback" %}
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/feedback.js' %}" defer></script>
+{% endblock %}

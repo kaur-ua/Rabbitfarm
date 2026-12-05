@@ -34,6 +34,7 @@ urlpatterns = [
     path('accounts/', include('django.contrib.auth.urls')),
     path('i18n/setlang/', set_language, name='set_language'),
     path('admin/', admin.site.urls),
+    path("feedback/", include("feedback.urls")),
     path('farms/', include('farms.urls')),
     path("rabbits/", include("rabbits.urls")),
     path('events/', include('events.urls')),

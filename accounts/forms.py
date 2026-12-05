@@ -1,8 +1,17 @@
+from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.utils.translation import gettext_lazy as _
 
 
 class SignUpForm(UserCreationForm):
+    email = forms.EmailField(
+        required=True,
+        label=_("Email"),
+    )
+
+    class Meta(UserCreationForm.Meta):
+        fields = ("username", "email")
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
