@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:49+0000\n"
+"POT-Creation-Date: 2026-12-16 17:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -75,7 +75,7 @@ msgstr "Місцезнаходження"
 msgid "Phone"
 msgstr "Телефон"
 
-#: farms/forms.py:16 feedback/models.py:51 feedback/models.py:84
+#: farms/forms.py:16 feedback/models.py:54 feedback/models.py:91
 #: partners/models.py:13 rabbits/templates/rabbits/create_group.html:39
 #: rabbits/templates/rabbits/edit_group.html:34
 #: rabbits/templates/rabbits/group_list.html:21
@@ -108,107 +108,230 @@ msgstr "Facebook"
 msgid "Your review..."
 msgstr "Ваш відгук..."
 
-#: feedback/models.py:7
+#: feedback/models.py:10
 msgid "Pending"
 msgstr "Очікує на розгляд"
 
-#: feedback/models.py:8
+#: feedback/models.py:11 feedback/models.py:230
 msgid "Approved"
 msgstr "Схвалено"
 
-#: feedback/models.py:9
+#: feedback/models.py:12 feedback/models.py:231
 msgid "Rejected"
 msgstr "Відхилено"
 
-#: feedback/models.py:10
+#: feedback/models.py:13 feedback/models.py:232
 msgid "Hidden"
 msgstr "Приховано"
 
-#: feedback/models.py:18
+#: feedback/models.py:21
 msgid "Author"
 msgstr "Автор"
 
-#: feedback/models.py:22 feedback/templates/feedback/reviews.html:17
+#: feedback/models.py:25 feedback/templates/feedback/reviews.html:73
 msgid "Rating"
 msgstr "Оцінка"
 
-#: feedback/models.py:24
+#: feedback/models.py:27
 msgid "Review"
 msgstr "Відгук"
 
-#: feedback/models.py:38 feedback/models.py:71
+#: feedback/models.py:41 feedback/models.py:78
 msgid "New"
 msgstr "Нове"
 
-#: feedback/models.py:39 feedback/models.py:72
+#: feedback/models.py:42 feedback/models.py:79
 msgid "Under review"
 msgstr "На розгляді"
 
-#: feedback/models.py:40
+#: feedback/models.py:43
 msgid "Planned"
 msgstr "Заплановано"
 
-#: feedback/models.py:41 feedback/models.py:73
+#: feedback/models.py:44 feedback/models.py:80
 msgid "In progress"
 msgstr "У роботі"
 
-#: feedback/models.py:42
+#: feedback/models.py:45
 msgid "Completed"
 msgstr "Завершено"
 
-#: feedback/models.py:43
+#: feedback/models.py:46
 msgid "Declined"
 msgstr "Відхилено"
 
-#: feedback/models.py:50 feedback/models.py:83 feedback/models.py:113
+#: feedback/models.py:53 feedback/models.py:90 feedback/models.py:132
 msgid "Title"
 msgstr "Назва"
 
 #: feedback/models.py:74
+#, fuzzy
+#| msgid "RabbitFarm Team"
+msgid "RabbitFarm usage question"
+msgstr "Команда RabbitFarm"
+
+#: feedback/models.py:75
+msgid "Error or incorrect operation"
+msgstr ""
+
+#: feedback/models.py:76
+#, fuzzy
+#| msgid "Question"
+msgid "Other question"
+msgstr "Запитання"
+
+#: feedback/models.py:81
 msgid "Information required"
 msgstr "Потрібна інформація"
 
-#: feedback/models.py:75
+#: feedback/models.py:82
 msgid "Resolved"
 msgstr "Вирішено"
 
-#: feedback/models.py:76
+#: feedback/models.py:83
 msgid "Closed"
 msgstr "Закрито"
 
-#: feedback/models.py:99
+#: feedback/models.py:96
+msgid "Category"
+msgstr ""
+
+#: feedback/models.py:106
+msgid "Read by administrator"
+msgstr ""
+
+#: feedback/models.py:118
 msgid "Question"
 msgstr "Запитання"
 
-#: feedback/models.py:100
+#: feedback/models.py:119
 msgid "Advice"
 msgstr "Порада"
 
-#: feedback/models.py:101
+#: feedback/models.py:120
 msgid "Experience"
 msgstr "Досвід"
 
-#: feedback/models.py:114
+#: feedback/models.py:133
 #: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2446
 msgid "Text"
 msgstr "Текст"
 
-#: feedback/models.py:147
+#: feedback/models.py:166
 msgid "Comment"
 msgstr "Коментар"
 
-#: feedback/models.py:201
+#: feedback/models.py:220
 msgid "Reply"
 msgstr "Відповідь"
+
+#: feedback/models.py:229
+#, fuzzy
+#| msgid "Submit review"
+msgid "Submitted"
+msgstr "Надіслати відгук"
+
+#: feedback/models.py:233
+#, fuzzy
+#| msgid "Edit"
+msgid "Edited"
+msgstr "Редагувати"
+
+#: feedback/models.py:234
+#, fuzzy
+#| msgid "Next Action Date"
+msgid "Restriction created"
+msgstr "Дата наступної дії"
+
+#: feedback/models.py:235
+msgid "Restriction revoked"
+msgstr ""
+
+#: feedback/models.py:236
+#, fuzzy
+#| msgid "Action Required"
+msgid "Restriction expired"
+msgstr "Потрібна дія"
+
+#: feedback/models.py:244
+msgid "Actor"
+msgstr ""
+
+#: feedback/models.py:249
+#, fuzzy
+#| msgid "Event Type"
+msgid "Content type"
+msgstr "Тип події"
+
+#: feedback/models.py:252
+msgid "Object ID"
+msgstr ""
+
+#: feedback/models.py:259
+#, fuzzy
+#| msgid "Actions"
+msgid "Action"
+msgstr "Дії"
+
+#: feedback/models.py:261
+msgid "Reason"
+msgstr ""
+
+#: feedback/models.py:262
+msgid "Old value"
+msgstr ""
+
+#: feedback/models.py:263
+msgid "New value"
+msgstr ""
+
+#: feedback/models.py:271 feedback/templates/feedback/home.html:16
+#: feedback/templates/feedback/reviews.html:7
+msgid "Reviews"
+msgstr "Відгуки"
+
+#: feedback/models.py:272
+msgid "Ideas"
+msgstr ""
+
+#: feedback/models.py:273
+msgid "Problems"
+msgstr ""
+
+#: feedback/models.py:274
+#, fuzzy
+#| msgid "Comment"
+msgid "Community"
+msgstr "Коментар"
+
+#: feedback/models.py:275
+#, fuzzy
+#| msgid "Feedback"
+msgid "All Feedback"
+msgstr "Зворотний зв'язок"
+
+#: feedback/templates/feedback/helpdesk.html:7
+msgid "Helpdesk"
+msgstr ""
+
+#: feedback/templates/feedback/helpdesk.html:10
+msgid "Ask a question or report a problem with RabbitFarm"
+msgstr ""
+
+#: feedback/templates/feedback/helpdesk.html:35
+#, fuzzy
+#| msgid "Submit review"
+msgid "Submit request"
+msgstr "Надіслати відгук"
+
+#: feedback/templates/feedback/helpdesk.html:41
+#: feedback/templates/feedback/reviews.html:101
+msgid "Back to Feedback"
+msgstr "Повернутися до зворотного зв'язку"
 
 #: feedback/templates/feedback/home.html:10
 msgid "Your voice helps RabbitFarm grow"
 msgstr "Ваша думка допомагає розвивати RabbitFarm"
-
-#: feedback/templates/feedback/home.html:16
-#: feedback/templates/feedback/reviews.html:7
-msgid "Reviews"
-msgstr "Відгуки"
 
 #: feedback/templates/feedback/home.html:17
 #: feedback/templates/feedback/reviews.html:10
@@ -239,13 +362,55 @@ msgstr "Досвід спільноти"
 msgid "Share experience, advice and questions with other rabbit farmers"
 msgstr "Діліться досвідом, порадами та запитаннями з іншими кролівниками"
 
-#: feedback/templates/feedback/reviews.html:39
+#: feedback/templates/feedback/reviews.html:14
+msgid "User reviews"
+msgstr "Відгуки користувачів"
+
+#: feedback/templates/feedback/reviews.html:45
+#: rabbits/templates/rabbits/rabbit_list.html:245
+#: rabbits/templates/rabbits/rabbit_list.html:249
+msgid "Previous"
+msgstr "Попередня"
+
+#: feedback/templates/feedback/reviews.html:50
+#, python-format
+msgid ""
+"\n"
+"                Page %(current)s of %(total)s\n"
+"            "
+msgstr ""
+
+#: feedback/templates/feedback/reviews.html:57
+#: rabbits/templates/rabbits/rabbit_list.html:267
+#: rabbits/templates/rabbits/rabbit_list.html:271
+msgid "Next"
+msgstr "Наступна"
+
+#: feedback/templates/feedback/reviews.html:65
+msgid "There are no published reviews yet."
+msgstr ""
+
+#: feedback/templates/feedback/reviews.html:95
 msgid "Submit review"
 msgstr "Надіслати відгук"
 
-#: feedback/templates/feedback/reviews.html:45
-msgid "Back to Feedback"
-msgstr "Повернутися до зворотного зв'язку"
+#: feedback/views.py:34
+msgid "You are currently not allowed to submit reviews."
+msgstr ""
+
+#: feedback/views.py:62
+#, fuzzy
+#| msgid "RabbitFarm Team"
+msgid "RabbitFarm user"
+msgstr "Команда RabbitFarm"
+
+#: feedback/views.py:83
+msgid "You are currently not allowed to submit support requests."
+msgstr ""
+
+#: feedback/views.py:93
+msgid "Your request has been submitted."
+msgstr ""
 
 #: partners/models.py:8
 msgid "Partner Name"
@@ -820,16 +985,6 @@ msgid ""
 msgstr ""
 "Для створення подій, таких як парування, окрол та відлучення, перейдіть до "
 "вкладки \"Події\"."
-
-#: rabbits/templates/rabbits/rabbit_list.html:245
-#: rabbits/templates/rabbits/rabbit_list.html:249
-msgid "Previous"
-msgstr "Попередня"
-
-#: rabbits/templates/rabbits/rabbit_list.html:267
-#: rabbits/templates/rabbits/rabbit_list.html:271
-msgid "Next"
-msgstr "Наступна"
 
 #: rabbits/templates/rabbits/separate_by_sex.html:9
 #, python-format

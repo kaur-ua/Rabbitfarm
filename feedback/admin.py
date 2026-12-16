@@ -8,6 +8,7 @@ from .models import (
     Vote,
     ProblemReply,
     ModerationLog,
+    FeedbackRestriction,
 )
 
 
@@ -29,11 +30,28 @@ class IdeaAdmin(admin.ModelAdmin):
 
 @admin.register(ProblemReport)
 class ProblemReportAdmin(admin.ModelAdmin):
-    list_display = ("title", "author", "status", "created_at")
-    list_filter = ("status", "created_at")
+    list_display = (
+        "title",
+        "author",
+        "category",
+        "status",
+        "is_read",
+        "created_at",
+    )
+    list_filter = ("status", "category", "is_read", "created_at")
     search_fields = ("title", "description", "author__username")
     readonly_fields = ("created_at", "updated_at")
 
+    def change_view(self, request, object_id, form_url="", extra_context=None):
+        if request.method == "GET":
+            ProblemReport.objects.filter(
+                pk=object_id,
+                is_read=False,
+            ).update(is_read=True)
+
+        return super().change_view(
+            request, object_id, form_url, extra_context
+        )
 
 @admin.register(ExperiencePost)
 class ExperiencePostAdmin(admin.ModelAdmin):
@@ -67,7 +85,32 @@ class ProblemReplyAdmin(admin.ModelAdmin):
 
 @admin.register(ModerationLog)
 class ModerationLogAdmin(admin.ModelAdmin):
-    list_display = ("content_type", "object_id", "action", "moderator", "created_at")
+    list_display = ("content_type", "object_id", "action", "actor", "created_at")
     list_filter = ("content_type", "action", "created_at")
-    search_fields = ("reason", "moderator__username")
+    search_fields = ("reason", "actor__username")
+    readonly_fields = tuple(field.name for field in ModerationLog._meta.fields)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def has_view_permission(self, request, obj=None):
+        return super().has_view_permission(request, obj)
+
+@admin.register(FeedbackRestriction)
+class FeedbackRestrictionAdmin(admin.ModelAdmin):
+    list_display = (
+        "user",
+        "scope",
+        "starts_at",
+        "expires_at",
+        "revoked_at",
+    )
+    list_filter = ("scope", "starts_at", "expires_at", "revoked_at")
+    search_fields = ("user__username", "reason")
     readonly_fields = ("created_at",)
