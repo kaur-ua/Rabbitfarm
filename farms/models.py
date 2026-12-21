@@ -2,6 +2,7 @@ from django.conf import settings
 from django.db import models
 
 
+
 class Farm(models.Model):
 
     name = models.CharField(

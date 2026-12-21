@@ -1,5 +1,5 @@
 from django import forms
-from .models import Review, ProblemReport
+from .models import Review, ProblemReport, Idea, Comment
 from django.utils.translation import gettext_lazy as _
 
 
@@ -29,5 +29,31 @@ class ProblemReportForm(forms.ModelForm):
             "description": forms.Textarea(attrs={
                 "class": "form-control",
                 "rows": 5,
+            }),
+        }
+
+class IdeaForm(forms.ModelForm):
+    class Meta:
+        model = Idea
+        fields = ["title", "description"]
+        widgets = {
+            "title": forms.TextInput(attrs={
+                "class": "form-control",
+            }),
+            "description": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 5,
+            }),
+        }
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ["text"]
+        widgets = {
+            "text": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 3,
+                "placeholder": _("Write a comment..."),
             }),
         }

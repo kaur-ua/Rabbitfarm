@@ -4,7 +4,7 @@ from django.test import TestCase
 from django.utils import timezone
 from datetime import timedelta
 
-from .models import FeedbackRestriction, ModerationLog, Review
+from .models import FeedbackRestriction, ModerationLog, Review, ProblemReport
 from .services import get_active_restriction, log_moderation_action
 from django.urls import reverse
 
@@ -189,3 +189,73 @@ class ReviewPageRestrictionTests(TestCase):
         self.assertTrue(
             any(response.context["messages"])
         )
+
+class HelpdeskTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="helpdeskuser",
+            password="testpass123",
+        )
+        self.client.force_login(self.user)
+        self.url = reverse("helpdesk")
+
+    def test_helpdesk_page_loads(self):
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+
+    def test_user_can_submit_problem_report(self):
+        response = self.client.post(
+            self.url,
+            {
+                "category": ProblemReport.Category.OTHER,
+                "title": "Test request",
+                "description": "This is a test request.",
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(ProblemReport.objects.count(), 1)
+
+        report = ProblemReport.objects.first()
+        self.assertEqual(report.author, self.user)
+        self.assertEqual(report.title, "Test request")
+        self.assertEqual(report.status, ProblemReport.Status.NEW)
+
+    def test_problems_restriction_blocks_submission(self):
+        FeedbackRestriction.objects.create(
+            user=self.user,
+            scope=FeedbackRestriction.Scope.PROBLEMS,
+            reason="Test restriction",
+        )
+
+        response = self.client.post(
+            self.url,
+            {
+                "category": ProblemReport.Category.OTHER,
+                "title": "Blocked request",
+                "description": "This should not be saved.",
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(ProblemReport.objects.count(), 0)
+
+    def test_global_restriction_blocks_submission(self):
+        FeedbackRestriction.objects.create(
+            user=self.user,
+            scope=FeedbackRestriction.Scope.ALL,
+            reason="Global restriction",
+        )
+
+        response = self.client.post(
+            self.url,
+            {
+                "category": ProblemReport.Category.OTHER,
+                "title": "Blocked request",
+                "description": "This should not be saved.",
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(ProblemReport.objects.count(), 0)

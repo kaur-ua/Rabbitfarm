@@ -1,0 +1,138 @@
+
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="farm-form-page">
+    <div class="farm-form-card">
+        <h1>{% translate "Ideas and suggestions" %}</h1>
+
+        <p class="farm-subtitle">
+            {% translate "Share your ideas to help improve RabbitFarm" %}
+        </p>
+
+        {% if ideas %}
+            <div class="reviews-list">
+                <h2>{% translate "User ideas" %}</h2>
+
+                {% for idea in ideas %}
+                    <div class="review-card">
+                        <div class="review-header">
+                            <strong>{{ idea.farm_name }}</strong>
+                            <span>{{ idea.get_status_display }}</span>
+                        </div>
+
+                        <h3>{{ idea.title }}</h3>
+
+                        <p class="review-date">
+                            {{ idea.created_at|date:"d.m.Y" }}
+                        </p>
+
+                        <p class="review-content">
+                            {{ idea.description|linebreaksbr }}
+                        </p>
+                        <div class="idea-voting">
+                            <span>
+                                {% translate "Votes" %}: {{ idea.votes_count }}
+                            </span>
+
+                            <form method="post" action="{% url 'vote_idea' idea.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="farm-btn">
+                                    {% if idea.user_voted %}
+                                        {% translate "Remove vote" %}
+                                    {% else %}
+                                        {% translate "Vote" %}
+                                    {% endif %}
+                                </button>
+                            </form>
+                        </div>
+                        <div class="idea-comments">
+                            {% if idea.approved_comments %}
+                                <h4>{% translate "Comments" %}</h4>
+
+                                {% for comment in idea.approved_comments %}
+                                    <div class="idea-comment">
+                                        <strong>{{ comment.farm_name }}</strong>
+                                        <p>{{ comment.text|linebreaksbr }}</p>
+                                        <small>{{ comment.created_at|date:"d.m.Y H:i" }}</small>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+
+                            <form method="post"
+                                  action="{% url 'add_idea_comment' idea.id %}">
+                                {% csrf_token %}
+
+                                {{ comment_form.text }}
+
+                                <button type="submit" class="farm-btn">
+                                    {% translate "Add comment" %}
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+
+                {% if ideas.has_other_pages %}
+                    <div class="pagination">
+                        {% if ideas.has_previous %}
+                            <a href="?page={{ ideas.previous_page_number }}">
+                                {% translate "Previous" %}
+                            </a>
+                        {% endif %}
+
+                        <span>
+                            {% blocktranslate with current=ideas.number total=ideas.paginator.num_pages %}
+                                Page {{ current }} of {{ total }}
+                            {% endblocktranslate %}
+                        </span>
+
+                        {% if ideas.has_next %}
+                            <a href="?page={{ ideas.next_page_number }}">
+                                {% translate "Next" %}
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <p class="reviews-empty">
+                {% translate "There are no published ideas yet." %}
+            </p>
+        {% endif %}
+
+        {% if restriction %}
+            <p class="alert alert-warning">
+                {% translate "You are currently not allowed to submit ideas." %}
+            </p>
+        {% else %}
+            <form method="post" class="farm-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    {{ form.title.label_tag }}
+                    {{ form.title }}
+                    {{ form.title.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.description.label_tag }}
+                    {{ form.description }}
+                    {{ form.description.errors }}
+                </div>
+
+                <button type="submit" class="farm-btn">
+                    {% translate "Submit idea" %}
+                </button>
+            </form>
+        {% endif %}
+
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="{% url 'feedback' %}">
+                {% translate "Back to Feedback" %}
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}
