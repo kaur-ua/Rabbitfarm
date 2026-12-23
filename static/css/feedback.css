@@ -142,6 +142,75 @@ a.feedback-card {
     margin-top: 16px;
     margin-bottom: 12px;
 }
+/* Idea comments */
+
+.idea-comments {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e5ece5;
+}
+
+.idea-comments h4 {
+    margin-bottom: 14px;
+    font-size: 17px;
+    color: #2e7d32;
+}
+
+.idea-comment {
+    margin-bottom: 12px;
+    padding: 12px 15px;
+    background: #f8faf8;
+    border-left: 3px solid #81c784;
+    border-radius: 8px;
+}
+
+.idea-comment strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #2e7d32;
+}
+
+.idea-comment p {
+    margin: 0;
+    line-height: 1.5;
+    color: #444;
+}
+
+.idea-comment small {
+    display: block;
+    margin-top: 8px;
+    color: #888;
+    font-size: 12px;
+}
+
+.idea-comments form {
+    margin-top: 16px;
+}
+
+.idea-comments textarea {
+    width: 100%;
+    margin-bottom: 10px;
+    resize: vertical;
+}
+
+.idea-comments .farm-btn {
+    width: auto;
+    min-width: 160px;
+}
+
+@media (max-width: 600px) {
+    .idea-comment {
+        padding: 10px 12px;
+    }
+
+    .idea-comments .farm-btn {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 12px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+}
 .idea-voting form {
     margin: 0;
 }
