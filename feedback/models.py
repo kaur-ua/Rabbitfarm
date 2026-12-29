@@ -112,6 +112,20 @@ class ProblemReport(models.Model):
     def __str__(self):
         return self.title
 
+class ExperienceCategory(models.Model):
+    name_uk = models.CharField(max_length=100, verbose_name=_("Name (Ukrainian)"))
+    name_en = models.CharField(max_length=100, verbose_name=_("Name (English)"))
+
+    slug = models.SlugField(max_length=100, unique=True)
+
+    description_uk = models.TextField(blank=True, verbose_name=_("Description (Ukrainian)"))
+    description_en = models.TextField(blank=True, verbose_name=_("Description (English)"))
+
+    is_active = models.BooleanField(default=True, verbose_name=_("Active"))
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name_uk
 
 class ExperiencePost(models.Model):
     class PostType(models.TextChoices):
@@ -123,6 +137,20 @@ class ExperiencePost(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="experience_posts",
+    )
+    farm = models.ForeignKey(
+        "farms.Farm",
+        on_delete=models.CASCADE,
+        related_name="experience_posts",
+        verbose_name=_("Farm"),
+    )
+    category = models.ForeignKey(
+        ExperienceCategory,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="posts",
+        verbose_name=_("Category"),
     )
     post_type = models.CharField(
         max_length=20,

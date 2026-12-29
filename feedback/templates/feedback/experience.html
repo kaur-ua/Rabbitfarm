@@ -1,0 +1,160 @@
+
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% get_current_language as CURRENT_LANGUAGE %}
+
+{% block content %}
+<div class="experience-page">
+
+    <header class="experience-header">
+        <div>
+            <h1>{% translate "Community Experience" %}</h1>
+            <p>{% translate "Share experience, advice and questions with other rabbit farmers." %}</p>
+        </div>
+    </header>
+
+    <section class="experience-create">
+        <h2>{% translate "Create a publication" %}</h2>
+
+        {% if restriction %}
+            <p>{% translate "You are currently not allowed to publish in the community." %}</p>
+        {% else %}
+            <form method="post" class="experience-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    {{ form.post_type.label_tag }}
+                    {{ form.post_type }}
+                    {{ form.post_type.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.category.label_tag }}
+                    {{ form.category }}
+                    {{ form.category.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.title.label_tag }}
+                    {{ form.title }}
+                    {{ form.title.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.text.label_tag }}
+                    {{ form.text }}
+                    {{ form.text.errors }}
+                </div>
+
+                <button type="submit" class="farm-btn">
+                    {% translate "Publish" %}
+                </button>
+            </form>
+        {% endif %}
+    </section>
+
+    <section class="experience-feed">
+        <h2>{% translate "Community publications" %}</h2>
+
+        {% if posts %}
+            {% for post in posts %}
+                <article class="experience-post">
+                    <div class="experience-post-header">
+                        <strong>{{ post.farm.name }}</strong>
+                        <span>{{ post.created_at|date:"d.m.Y" }}</span>
+                    </div>
+
+                    <div class="experience-post-meta">
+                        <span>{{ post.get_post_type_display }}</span>
+
+                        {% if post.category %}
+                            <span>
+                                {% if CURRENT_LANGUAGE == "uk" %}
+                                    {{ post.category.name_uk }}
+                                {% else %}
+                                    {{ post.category.name_en }}
+                                {% endif %}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <h3>{{ post.title }}</h3>
+                    <div class="experience-post-text">
+                        {{ post.text|linebreaksbr }}
+                    </div>
+                    <div class="experience-comments">
+    <h4>{% translate "Discussion" %}</h4>
+
+    {% for comment in post.approved_comments %}
+        <div class="experience-comment">
+            <strong>
+                {% with comment_farm=comment.author.farms.first %}
+                    {% if comment_farm %}
+                        {{ comment_farm.name }}
+                    {% else %}
+                        {{ comment.author.username }}
+                    {% endif %}
+                {% endwith %}
+            </strong>
+
+            <small>{{ comment.created_at|date:"d.m.Y H:i" }}</small>
+
+            <p>{{ comment.text|linebreaksbr }}</p>
+        </div>
+    {% empty %}
+        <p>{% translate "No comments yet." %}</p>
+    {% endfor %}
+
+    {% if not restriction %}
+        <form method="post" action="{% url 'add_experience_comment' post.id %}">
+            {% csrf_token %}
+            {{ comment_form.text.label_tag }}
+            {{ comment_form.text }}
+            {{ comment_form.text.errors }}
+            <button type="submit">
+                {% translate "Add comment" %}
+            </button>
+        </form>
+    {% else %}
+        <p>{% translate "You are currently not allowed to comment in the community." %}</p>
+    {% endif %}
+</div>
+                </article>
+            {% endfor %}
+
+            {% if posts.has_other_pages %}
+                <nav class="pagination">
+                    {% if posts.has_previous %}
+                        <a href="?page={{ posts.previous_page_number }}">
+                            {% translate "Previous" %}
+                        </a>
+                    {% endif %}
+
+                    <span>
+                        {% blocktranslate with current=posts.number total=posts.paginator.num_pages %}
+                            Page {{ current }} of {{ total }}
+                        {% endblocktranslate %}
+                    </span>
+
+                    {% if posts.has_next %}
+                        <a href="?page={{ posts.next_page_number }}">
+                            {% translate "Next" %}
+                        </a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+
+        {% else %}
+            <p class="experience-empty">
+                {% translate "There are no publications yet. Be the first to share your experience!" %}
+            </p>
+        {% endif %}
+    </section>
+
+    <a href="{% url 'feedback' %}" class="experience-back">
+        {% translate "Back to Feedback" %}
+    </a>
+
+</div>
+{% endblock %}

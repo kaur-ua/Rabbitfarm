@@ -1,5 +1,12 @@
 from django import forms
-from .models import Review, ProblemReport, Idea, Comment
+from .models import (
+    Review,
+    ProblemReport,
+    Idea,
+    Comment,
+    ExperiencePost,
+    ExperienceCategory,
+)
 from django.utils.translation import gettext_lazy as _
 
 
@@ -57,3 +64,30 @@ class CommentForm(forms.ModelForm):
                 "placeholder": _("Write a comment..."),
             }),
         }
+
+class ExperiencePostForm(forms.ModelForm):
+    class Meta:
+        model = ExperiencePost
+        fields = ["post_type", "category", "title", "text"]
+        widgets = {
+            "post_type": forms.Select(attrs={
+                "class": "form-select",
+            }),
+            "category": forms.Select(attrs={
+                "class": "form-select",
+            }),
+            "title": forms.TextInput(attrs={
+                "class": "form-control",
+            }),
+            "text": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 8,
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["category"].queryset = ExperienceCategory.objects.filter(
+            is_active=True
+        )
+        self.fields["category"].required = False

@@ -3,6 +3,7 @@ from .models import (
     Review,
     Idea,
     ProblemReport,
+    ExperienceCategory,
     ExperiencePost,
     Comment,
     Vote,
@@ -26,7 +27,6 @@ class IdeaAdmin(admin.ModelAdmin):
     list_filter = ("status", "moderation_status", "created_at")
     search_fields = ("title", "description", "author__username")
     readonly_fields = ("created_at", "updated_at")
-
 
 @admin.register(ProblemReport)
 class ProblemReportAdmin(admin.ModelAdmin):
@@ -53,13 +53,34 @@ class ProblemReportAdmin(admin.ModelAdmin):
             request, object_id, form_url, extra_context
         )
 
+
+@admin.register(ExperienceCategory)
+class ExperienceCategoryAdmin(admin.ModelAdmin):
+    list_display = ("name_uk", "name_en", "slug", "is_active", "created_at")
+    list_filter = ("is_active",)
+    search_fields = ("name_uk", "name_en", "slug")
+    readonly_fields = ("created_at",)
+    prepopulated_fields = {"slug": ("name_en",)}
+
 @admin.register(ExperiencePost)
 class ExperiencePostAdmin(admin.ModelAdmin):
-    list_display = ("title", "author", "post_type", "moderation_status", "created_at")
-    list_filter = ("post_type", "moderation_status", "created_at")
-    search_fields = ("title", "text", "author__username")
+    list_display = (
+        "title",
+        "author",
+        "category",
+        "post_type",
+        "moderation_status",
+        "created_at",
+    )
+    list_filter = ("category", "post_type", "moderation_status", "created_at")
+    search_fields = (
+        "title",
+        "text",
+        "author__username",
+        "category__name_uk",
+        "category__name_en",
+    )
     readonly_fields = ("created_at", "updated_at")
-
 
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):

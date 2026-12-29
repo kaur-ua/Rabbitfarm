@@ -3,7 +3,13 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.utils.translation import gettext_lazy as _
 
-from .forms import ReviewForm, ProblemReportForm, IdeaForm, CommentForm
+from .forms import (
+    ReviewForm,
+    ProblemReportForm,
+    IdeaForm,
+    CommentForm,
+    ExperiencePostForm,
+)
 from django.core.paginator import Paginator
 from .models import (
     FeedbackRestriction,
@@ -13,6 +19,8 @@ from .models import (
     Comment,
     Vote,
     ModerationStatus,
+    ExperiencePost,
+    ExperienceCategory,
 )
 from .services import get_active_restriction
 from django.db.models import Count, Prefetch
@@ -234,3 +242,115 @@ def add_idea_comment(request, idea_id):
         )
 
     return redirect("ideas")
+
+@login_required
+def experience(request):
+    farm = request.user.farms.first()
+
+    if not farm:
+        messages.warning(
+            request,
+            _("Please create your farm profile before publishing."),
+        )
+        return redirect("farms")
+
+    restriction = get_active_restriction(
+        request.user,
+        FeedbackRestriction.Scope.COMMUNITY,
+    )
+
+    if request.method == "POST":
+        if restriction:
+            messages.warning(
+                request,
+                _("You are currently not allowed to publish in the community."),
+            )
+            return redirect("experience")
+
+        form = ExperiencePostForm(request.POST)
+
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.author = request.user
+            post.farm = farm
+            post.save()
+
+            messages.success(
+                request,
+                _("Your publication has been submitted for moderation."),
+            )
+            return redirect("experience")
+    else:
+        form = ExperiencePostForm()
+
+    posts = (
+        ExperiencePost.objects
+        .filter(moderation_status=ModerationStatus.APPROVED)
+        .select_related("author", "farm", "category")
+        .prefetch_related(
+            Prefetch(
+                "comments",
+                queryset=Comment.objects.filter(
+                    moderation_status=ModerationStatus.APPROVED
+                ).select_related("author").prefetch_related("author__farms"),
+                to_attr="approved_comments",
+            )
+        )
+        .order_by("-created_at")
+    )
+
+    paginator = Paginator(posts, 10)
+    posts_page = paginator.get_page(request.GET.get("page"))
+    categories = ExperienceCategory.objects.filter(is_active=True)
+
+    return render(request, "feedback/experience.html", {
+        "form": form,
+        "comment_form": CommentForm(),
+        "categories": categories,
+        "posts": posts_page,
+        "restriction": restriction,
+        "farm": farm,
+    })
+
+@login_required
+def add_experience_comment(request, post_id):
+    if request.method != "POST":
+        return redirect("experience")
+
+    post = get_object_or_404(
+        ExperiencePost,
+        pk=post_id,
+        moderation_status=ModerationStatus.APPROVED,
+    )
+
+    restriction = get_active_restriction(
+        request.user,
+        FeedbackRestriction.Scope.COMMUNITY,
+    )
+
+    if restriction:
+        messages.warning(
+            request,
+            _("You are currently not allowed to comment in the community."),
+        )
+        return redirect("experience")
+
+    form = CommentForm(request.POST)
+
+    if form.is_valid():
+        comment = form.save(commit=False)
+        comment.author = request.user
+        comment.experience_post = post
+        comment.save()
+
+        messages.success(
+            request,
+            _("Your comment has been submitted for moderation."),
+        )
+    else:
+        messages.warning(
+            request,
+            _("Please enter a valid comment."),
+        )
+
+    return redirect("experience")

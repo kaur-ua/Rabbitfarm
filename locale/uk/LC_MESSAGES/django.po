@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 13:47+0000\n"
+"POT-Creation-Date: 2026-12-29 16:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -88,7 +88,7 @@ msgid "Farm Photo"
 msgstr "Фото ферми"
 
 #: farms/templates/farms/feedback.html:10
-#: feedback/templates/feedback/home.html:7 templates/base.html:76
+#: feedback/templates/feedback/home.html:7
 msgid "Feedback"
 msgstr "Зворотний зв'язок"
 
@@ -104,11 +104,11 @@ msgstr "Ми будемо раді почути думки кролівникі�
 msgid "Facebook"
 msgstr "Facebook"
 
-#: feedback/forms.py:15
+#: feedback/forms.py:22
 msgid "Your review..."
 msgstr "Ваш відгук..."
 
-#: feedback/forms.py:57
+#: feedback/forms.py:64
 msgid "Write a comment..."
 msgstr "Напишіть коментар..."
 
@@ -116,15 +116,15 @@ msgstr "Напишіть коментар..."
 msgid "Pending"
 msgstr "Очікує на розгляд"
 
-#: feedback/models.py:11 feedback/models.py:230
+#: feedback/models.py:11 feedback/models.py:258
 msgid "Approved"
 msgstr "Схвалено"
 
-#: feedback/models.py:12 feedback/models.py:231
+#: feedback/models.py:12 feedback/models.py:259
 msgid "Rejected"
 msgstr "Відхилено"
 
-#: feedback/models.py:13 feedback/models.py:232
+#: feedback/models.py:13 feedback/models.py:260
 msgid "Hidden"
 msgstr "Приховано"
 
@@ -164,7 +164,7 @@ msgstr "Завершено"
 msgid "Declined"
 msgstr "Відхилено"
 
-#: feedback/models.py:53 feedback/models.py:90 feedback/models.py:132
+#: feedback/models.py:53 feedback/models.py:90 feedback/models.py:160
 msgid "Title"
 msgstr "Назва"
 
@@ -192,7 +192,7 @@ msgstr "Вирішено"
 msgid "Closed"
 msgstr "Закрито"
 
-#: feedback/models.py:96
+#: feedback/models.py:96 feedback/models.py:153
 msgid "Category"
 msgstr "Категорія"
 
@@ -200,113 +200,225 @@ msgstr "Категорія"
 msgid "Read by administrator"
 msgstr "Прочитано адміністратором"
 
-#: feedback/models.py:118
+#: feedback/models.py:116
+msgid "Name (Ukrainian)"
+msgstr ""
+
+#: feedback/models.py:117
+msgid "Name (English)"
+msgstr ""
+
+#: feedback/models.py:121
+#, fuzzy
+#| msgid "Description"
+msgid "Description (Ukrainian)"
+msgstr "Опис"
+
+#: feedback/models.py:122
+#, fuzzy
+#| msgid "Description"
+msgid "Description (English)"
+msgstr "Опис"
+
+#: feedback/models.py:124 partners/models.py:29 rabbits/models.py:94
+msgid "Active"
+msgstr "Активний"
+
+#: feedback/models.py:132
 msgid "Question"
 msgstr "Запитання"
 
-#: feedback/models.py:119
+#: feedback/models.py:133
 msgid "Advice"
 msgstr "Порада"
 
-#: feedback/models.py:120
+#: feedback/models.py:134
 msgid "Experience"
 msgstr "Досвід"
 
-#: feedback/models.py:133
+#: feedback/models.py:145
+#, fuzzy
+#| msgid "Farm:"
+msgid "Farm"
+msgstr "Ферма"
+
+#: feedback/models.py:161
 #: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2446
 msgid "Text"
 msgstr "Текст"
 
-#: feedback/models.py:166
+#: feedback/models.py:194
 msgid "Comment"
 msgstr "Коментар"
 
-#: feedback/models.py:220
+#: feedback/models.py:248
 msgid "Reply"
 msgstr "Відповідь"
 
-#: feedback/models.py:229
+#: feedback/models.py:257
 msgid "Submitted"
 msgstr "Надіслати відгук"
 
-#: feedback/models.py:233
+#: feedback/models.py:261
 #, fuzzy
 #| msgid "Edit"
 msgid "Edited"
 msgstr "Редагувати"
 
-#: feedback/models.py:234
+#: feedback/models.py:262
 #, fuzzy
 #| msgid "Next Action Date"
 msgid "Restriction created"
 msgstr "Дата наступної дії"
 
-#: feedback/models.py:235
+#: feedback/models.py:263
 msgid "Restriction revoked"
 msgstr ""
 
-#: feedback/models.py:236
+#: feedback/models.py:264
 #, fuzzy
 #| msgid "Action Required"
 msgid "Restriction expired"
 msgstr "Потрібна дія"
 
-#: feedback/models.py:244
+#: feedback/models.py:272
 msgid "Actor"
 msgstr ""
 
-#: feedback/models.py:249
+#: feedback/models.py:277
 #, fuzzy
 #| msgid "Event Type"
 msgid "Content type"
 msgstr "Тип події"
 
-#: feedback/models.py:252
+#: feedback/models.py:280
 msgid "Object ID"
 msgstr ""
 
-#: feedback/models.py:259
+#: feedback/models.py:287
 #, fuzzy
 #| msgid "Actions"
 msgid "Action"
 msgstr "Дії"
 
-#: feedback/models.py:261
+#: feedback/models.py:289
 msgid "Reason"
 msgstr ""
 
-#: feedback/models.py:262
+#: feedback/models.py:290
 msgid "Old value"
 msgstr ""
 
-#: feedback/models.py:263
+#: feedback/models.py:291
 msgid "New value"
 msgstr ""
 
-#: feedback/models.py:271 feedback/templates/feedback/home.html:16
+#: feedback/models.py:299 feedback/templates/feedback/home.html:16
 #: feedback/templates/feedback/reviews.html:7
 msgid "Reviews"
 msgstr "Відгуки"
 
-#: feedback/models.py:272
+#: feedback/models.py:300
 msgid "Ideas"
 msgstr ""
 
-#: feedback/models.py:273
+#: feedback/models.py:301
 msgid "Problems"
 msgstr ""
 
-#: feedback/models.py:274
+#: feedback/models.py:302
 #, fuzzy
 #| msgid "Comment"
 msgid "Community"
 msgstr "Коментар"
 
-#: feedback/models.py:275
+#: feedback/models.py:303
 #, fuzzy
 #| msgid "Feedback"
 msgid "All Feedback"
 msgstr "Зворотний зв'язок"
+
+#: feedback/templates/feedback/experience.html:12
+#, fuzzy
+#| msgid "Community experience"
+msgid "Community Experience"
+msgstr "Досвід спільноти"
+
+#: feedback/templates/feedback/experience.html:13
+#, fuzzy
+#| msgid "Share experience, advice and questions with other rabbit farmers"
+msgid "Share experience, advice and questions with other rabbit farmers."
+msgstr "Діліться досвідом, порадами та запитаннями з іншими кролівниками"
+
+#: feedback/templates/feedback/experience.html:18
+msgid "Create a publication"
+msgstr ""
+
+#: feedback/templates/feedback/experience.html:21 feedback/views.py:266
+msgid "You are currently not allowed to publish in the community."
+msgstr ""
+
+#: feedback/templates/feedback/experience.html:51
+msgid "Publish"
+msgstr ""
+
+#: feedback/templates/feedback/experience.html:58
+#, fuzzy
+#| msgid "Community experience"
+msgid "Community publications"
+msgstr "Досвід спільноти"
+
+#: feedback/templates/feedback/experience.html:87
+msgid "Discussion"
+msgstr "Обговорення"
+
+#: feedback/templates/feedback/experience.html:106
+msgid "No comments yet."
+msgstr "Коментарів поки що немає."
+
+#: feedback/templates/feedback/experience.html:116
+#: feedback/templates/feedback/ideas.html:70
+msgid "Add comment"
+msgstr "Додати коментар"
+
+#: feedback/templates/feedback/experience.html:120 feedback/views.py:334
+msgid "You are currently not allowed to comment in the community."
+msgstr "Вам наразі заборонено залишати коментарі у спільноті."
+
+#: feedback/templates/feedback/experience.html:130
+#: feedback/templates/feedback/ideas.html:81
+#: feedback/templates/feedback/reviews.html:45
+#: rabbits/templates/rabbits/rabbit_list.html:245
+#: rabbits/templates/rabbits/rabbit_list.html:249
+msgid "Previous"
+msgstr "Попередня"
+
+#: feedback/templates/feedback/experience.html:135
+#, python-format
+msgid ""
+"\n"
+"                            Page %(current)s of %(total)s\n"
+"                        "
+msgstr ""
+
+#: feedback/templates/feedback/experience.html:142
+#: feedback/templates/feedback/ideas.html:93
+#: feedback/templates/feedback/reviews.html:57
+#: rabbits/templates/rabbits/rabbit_list.html:267
+#: rabbits/templates/rabbits/rabbit_list.html:271
+msgid "Next"
+msgstr "Наступна"
+
+#: feedback/templates/feedback/experience.html:150
+msgid "There are no publications yet. Be the first to share your experience!"
+msgstr ""
+
+#: feedback/templates/feedback/experience.html:156
+#: feedback/templates/feedback/helpdesk.html:41
+#: feedback/templates/feedback/ideas.html:133
+#: feedback/templates/feedback/reviews.html:101
+msgid "Back to Feedback"
+msgstr "Повернутися до зворотного зв'язку"
 
 #: feedback/templates/feedback/helpdesk.html:7
 msgid "Helpdesk"
@@ -319,12 +431,6 @@ msgstr "Поставте запитання або повідомте про п�
 #: feedback/templates/feedback/helpdesk.html:35
 msgid "Submit request"
 msgstr "Надіслати звернення"
-
-#: feedback/templates/feedback/helpdesk.html:41
-#: feedback/templates/feedback/ideas.html:133
-#: feedback/templates/feedback/reviews.html:101
-msgid "Back to Feedback"
-msgstr "Повернутися до зворотного зв'язку"
 
 #: feedback/templates/feedback/home.html:10
 msgid "Your voice helps RabbitFarm grow"
@@ -386,17 +492,6 @@ msgstr "Проголосувати"
 msgid "Comments"
 msgstr "Коментарі"
 
-#: feedback/templates/feedback/ideas.html:70
-msgid "Add comment"
-msgstr "Додати коментар"
-
-#: feedback/templates/feedback/ideas.html:81
-#: feedback/templates/feedback/reviews.html:45
-#: rabbits/templates/rabbits/rabbit_list.html:245
-#: rabbits/templates/rabbits/rabbit_list.html:249
-msgid "Previous"
-msgstr "Попередня"
-
 #: feedback/templates/feedback/ideas.html:86
 #, python-format
 msgid ""
@@ -405,18 +500,11 @@ msgid ""
 "                            "
 msgstr ""
 
-#: feedback/templates/feedback/ideas.html:93
-#: feedback/templates/feedback/reviews.html:57
-#: rabbits/templates/rabbits/rabbit_list.html:267
-#: rabbits/templates/rabbits/rabbit_list.html:271
-msgid "Next"
-msgstr "Наступна"
-
 #: feedback/templates/feedback/ideas.html:101
 msgid "There are no published ideas yet."
 msgstr "Опублікованих ідей поки немає."
 
-#: feedback/templates/feedback/ideas.html:107 feedback/views.py:117
+#: feedback/templates/feedback/ideas.html:107 feedback/views.py:125
 msgid "You are currently not allowed to submit ideas."
 msgstr ""
 
@@ -444,45 +532,51 @@ msgstr ""
 msgid "Submit review"
 msgstr "Надіслати відгук"
 
-#: feedback/views.py:38
+#: feedback/views.py:46
 msgid "You are currently not allowed to submit reviews."
 msgstr ""
 
-#: feedback/views.py:66 feedback/views.py:172 feedback/views.py:179
+#: feedback/views.py:74 feedback/views.py:176 feedback/views.py:183
 #, fuzzy
 #| msgid "RabbitFarm Team"
 msgid "RabbitFarm user"
 msgstr "Команда RabbitFarm"
 
-#: feedback/views.py:87
+#: feedback/views.py:95
 msgid "You are currently not allowed to submit support requests."
 msgstr ""
 
-#: feedback/views.py:97
+#: feedback/views.py:105
 msgid "Your request has been submitted."
 msgstr ""
 
-#: feedback/views.py:127
+#: feedback/views.py:135
 msgid "Your idea has been submitted."
 msgstr ""
 
-#: feedback/views.py:205
+#: feedback/views.py:208
 msgid "Your vote has been added."
 msgstr ""
 
-#: feedback/views.py:208
+#: feedback/views.py:211
 msgid "Your vote has been removed."
 msgstr ""
 
-#: feedback/views.py:233
+#: feedback/views.py:236 feedback/views.py:348
 msgid "Your comment has been submitted for moderation."
 msgstr ""
 
-#: feedback/views.py:238
-#, fuzzy
-#| msgid "Please enter your new password twice."
+#: feedback/views.py:241 feedback/views.py:353
 msgid "Please enter a valid comment."
-msgstr "Введіть новий пароль двічі."
+msgstr "Будь ласка, введіть коректний коментар."
+
+#: feedback/views.py:253
+msgid "Please create your farm profile before publishing."
+msgstr ""
+
+#: feedback/views.py:280
+msgid "Your publication has been submitted for moderation."
+msgstr ""
 
 #: partners/models.py:8
 msgid "Partner Name"
@@ -495,10 +589,6 @@ msgstr "Вебадреса сайту"
 #: partners/models.py:24
 msgid "Partner Logo"
 msgstr "Логотип партнера"
-
-#: partners/models.py:29 rabbits/models.py:94
-msgid "Active"
-msgstr "Активний"
 
 #: partners/models.py:34
 msgid "Sort Order"
@@ -1168,6 +1258,12 @@ msgstr "Головна"
 #: templates/base.html:73
 msgid "Events"
 msgstr "Події"
+
+#: templates/base.html:76
+#, fuzzy
+#| msgid "Comment"
+msgid "Community Hub"
+msgstr "Коментар"
 
 #: templates/base.html:79 templates/start.html:51
 msgid "About"
