@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.db import models
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, get_language
 from django.utils import timezone
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
@@ -125,7 +125,8 @@ class ExperienceCategory(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.name_uk
+        language = get_language()
+        return self.name_en if language and language.startswith("en") else self.name_uk
 
 class ExperiencePost(models.Model):
     class PostType(models.TextChoices):
